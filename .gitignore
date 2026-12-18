@@ -1,0 +1,48 @@
+# macOS / IDE
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Video recordings and rendered exports
+videos/
+
+# Terraform working files and state
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/crash.log
+terraform/override.tf
+terraform/override.tf.json
+terraform/*_override.tf
+terraform/*_override.tf.json
+
+# Local Terraform variables may contain tokens or passwords.
+terraform/*.tfvars
+!terraform/terraform.tfvars.example
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+*.password
+*.token
+*.pem
+*.key
+*.p12
+*.pfx
+*.json
+
+# SSH material and local connection files
+.ssh/
+manual/*.log
+manual/*.tmp

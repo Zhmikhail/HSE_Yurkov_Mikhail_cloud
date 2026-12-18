@@ -1,0 +1,6 @@
+yc_token           = "put-token-here"
+cloud_id           = "put-cloud-id-here"
+folder_id          = "b1g41m7l4f8ug1e1g5tf"
+zone               = "ru-central1-a"
+ssh_user           = "zhmikhail"
+ssh_public_key_path = "~/.ssh/id_rsa.pub"
