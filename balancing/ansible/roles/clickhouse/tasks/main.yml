@@ -1,0 +1,51 @@
+---
+- name: Install Docker
+  ansible.builtin.apt:
+    name: docker.io
+    state: present
+    update_cache: true
+
+- name: Enable Docker
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Create persistent ClickHouse directory
+  ansible.builtin.file:
+    path: /opt/logbroker_clickhouse_database
+    state: directory
+    mode: '0755'
+
+- name: Run ClickHouse
+  community.docker.docker_container:
+    name: clickhouse-server
+    image: clickhouse/clickhouse-server:latest
+    state: started
+    restart_policy: unless-stopped
+    env:
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    ulimits:
+      - nofile:262144:262144
+    published_ports:
+      - 8123:8123
+      - 9000:9000
+    volumes:
+      - /opt/logbroker_clickhouse_database:/var/lib/clickhouse
+
+- name: Wait for ClickHouse HTTP API
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8123/ping
+    status_code: 200
+  register: clickhouse_ping
+  retries: 40
+  delay: 5
+  until: clickhouse_ping.status == 200
+
+- name: Create Logbroker table
+  community.docker.docker_container_exec:
+    container: clickhouse-server
+    command: >-
+      clickhouse-client --query="CREATE TABLE IF NOT EXISTS default.logs
+      (ts DateTime, level String, message String)
+      ENGINE=MergeTree ORDER BY ts"

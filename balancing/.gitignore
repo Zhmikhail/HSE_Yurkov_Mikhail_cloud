@@ -1,0 +1,13 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!terraform.tfvars.example
+*.retry
+__pycache__/
+.DS_Store
+inventory/generated*
+vault-password-file
+*.key
+*.pem

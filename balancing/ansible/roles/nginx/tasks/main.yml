@@ -1,0 +1,30 @@
+---
+- name: Install NGINX
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Remove default NGINX site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx
+
+- name: Configure NGINX upstream
+  ansible.builtin.template:
+    src: logbroker.conf.j2
+    dest: /etc/nginx/sites-available/logbroker.conf
+    mode: '0644'
+  notify: Reload nginx
+
+- name: Enable Logbroker site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/logbroker.conf
+    dest: /etc/nginx/sites-enabled/logbroker.conf
+    state: link
+  notify: Reload nginx
+
+- name: Validate NGINX configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false

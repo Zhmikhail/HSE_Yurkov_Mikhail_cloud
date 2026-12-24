@@ -1,0 +1,14 @@
+[Unit]
+Description=Logbroker HTTP service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/logbroker/app
+ExecStart=/opt/logbroker/venv/bin/python /opt/logbroker/app/logbroker.py
+Environment=CLICKHOUSE_URL=http://{{ clickhouse_private_ip }}:8123
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target
